@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا - الأخبار العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0f0f;--paper:#f5f0e8;--red:#c0392b;--mid:#5a5a5a;--light:#e8e0d0;--white:#fdfbf7;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--paper);color:var(--ink);}
+header{background:var(--white);border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Amiri',serif;font-size:2rem;font-weight:700;text-decoration:none;color:var(--ink);}
+.back{color:var(--red);font-size:.86rem;text-decoration:none;font-weight:600;}
+nav{background:var(--ink);display:flex;overflow-x:auto;}
+nav a{color:#f5f0e8;text-decoration:none;font-size:.86rem;font-weight:600;padding:11px 16px;border-left:1px solid #222;white-space:nowrap;transition:background .2s;}
+nav a:hover,nav a.active{background:var(--red);}
+
+/* PAGE HERO */
+.page-hero{background:var(--ink);color:#fff;padding:56px 20px;text-align:center;}
+.page-hero h1{font-family:'Amiri',serif;font-size:2.8rem;margin-bottom:10px;}
+.page-hero p{color:#aaa;font-size:.95rem;max-width:500px;margin:0 auto;}
+
+/* CONTAINER */
+.container{max-width:1100px;margin:0 auto;padding:48px 16px;}
+
+/* GRID */
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:36px;align-items:start;}
+
+/* INFO CARDS */
+.info-cards{display:flex;flex-direction:column;gap:16px;}
+.info-card{background:var(--white);border:1px solid var(--light);padding:22px;display:flex;gap:16px;align-items:flex-start;transition:box-shadow .2s,transform .2s;}
+.info-card:hover{box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px);}
+.info-card .icon{width:48px;height:48px;background:var(--ink);color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.info-card h3{font-size:.95rem;font-weight:700;margin-bottom:5px;}
+.info-card p{font-size:.84rem;color:var(--mid);line-height:1.6;}
+.info-card a{color:var(--red);text-decoration:none;font-size:.84rem;}
+.info-card a:hover{text-decoration:underline;}
+
+/* SOCIAL ROW */
+.social-row{background:var(--white);border:1px solid var(--light);padding:20px;}
+.social-row h3{font-size:.9rem;font-weight:700;margin-bottom:14px;color:var(--mid);}
+.social-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.s-btn{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:4px;text-decoration:none;font-size:.82rem;font-weight:700;color:#fff;transition:opacity .2s;}
+.s-btn:hover{opacity:.85;}
+.s-tw{background:#1da1f2;}.s-fb{background:#1877f2;}.s-yt{background:#ff0000;}.s-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+
+/* FORM */
+.form-card{background:var(--white);border:1px solid var(--light);padding:32px;}
+.form-card h2{font-family:'Amiri',serif;font-size:1.6rem;margin-bottom:6px;}
+.form-card .sub{color:var(--mid);font-size:.84rem;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--light);}
+.fgrp{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.fgrp label{font-size:.76rem;font-weight:700;color:var(--mid);}
+.fgrp input,.fgrp select,.fgrp textarea{background:var(--paper);border:1px solid var(--light);color:var(--ink);font-family:'Cairo',sans-serif;font-size:.9rem;padding:10px 14px;border-radius:4px;outline:none;transition:border-color .2s,background .2s;}
+.fgrp input:focus,.fgrp select:focus,.fgrp textarea:focus{border-color:var(--ink);background:var(--white);}
+.fgrp textarea{resize:vertical;min-height:130px;}
+.fgrp select option{background:var(--white);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.submit-btn{width:100%;background:var(--ink);color:#fff;border:none;padding:14px;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;border-radius:4px;transition:background .2s;margin-top:4px;}
+.submit-btn:hover{background:var(--red);}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+
+/* SUCCESS */
+.success-msg{display:none;text-align:center;padding:40px 20px;}
+.success-msg .check{font-size:4rem;margin-bottom:16px;}
+.success-msg h3{font-family:'Amiri',serif;font-size:1.6rem;margin-bottom:8px;}
+.success-msg p{color:var(--mid);font-size:.9rem;margin-bottom:20px;}
+.success-msg a{color:var(--red);text-decoration:none;font-weight:700;}
+
+/* MAP PLACEHOLDER */
+.map-section{margin-top:48px;}
+.map-section h2{font-family:'Amiri',serif;font-size:1.5rem;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.map-section h2::after{content:'';flex:1;height:2px;background:var(--ink);}
+.map-box{background:var(--ink);height:280px;display:flex;align-items:center;justify-content:center;color:#555;font-size:.9rem;border-radius:4px;overflow:hidden;position:relative;}
+.map-box iframe{width:100%;height:100%;border:none;}
+
+/* FAQ */
+.faq-section{margin-top:48px;}
+.faq-section h2{font-family:'Amiri',serif;font-size:1.5rem;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.faq-section h2::after{content:'';flex:1;height:2px;background:var(--ink);}
+.faq-item{background:var(--white);border:1px solid var(--light);margin-bottom:8px;overflow:hidden;}
+.faq-q{padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem;transition:background .2s;user-select:none;}
+.faq-q:hover{background:var(--light);}
+.faq-q .arr{transition:transform .3s;font-size:.8rem;color:var(--mid);}
+.faq-item.open .faq-q{background:var(--ink);color:#fff;}
+.faq-item.open .faq-q .arr{transform:rotate(180deg);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;}
+.faq-item.open .faq-a{max-height:200px;padding:16px 18px;}
+.faq-a p{font-size:.86rem;color:var(--mid);line-height:1.7;}
+
+footer{background:#0a0a0a;color:#aaa;padding:28px 20px 16px;margin-top:10px;}
+.footer-bottom{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;font-size:.74rem;color:#444;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:20px;background:#22c55e;color:#000;padding:11px 18px;border-radius:8px;font-weight:700;font-size:.86rem;transform:translateY(80px);opacity:0;transition:all .3s;z-index:999;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:768px){
+  .contact-grid{grid-template-columns:1fr;}
+  .row2{grid-template-columns:1fr;}
+  .page-hero h1{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">الأخبار العربية</a>
+  <a href="index.html" class="back">← الرئيسية</a>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="index.html#sec-c1">محلي</a>
+  <a href="index.html#sec-c3">دولي</a>
+  <a href="index.html#sec-c4">اقتصاد</a>
+  <a href="index.html#sec-c5">رياضة</a>
+  <a href="contact.html" class="active">تواصل معنا</a>
+</nav>
+
+<div class="page-hero">
+  <h1>تواصل معنا</h1>
+  <p>نسعد بتواصلك معنا في أي وقت — فريقنا جاهز للرد على استفساراتك</p>
+</div>
+
+<div class="container">
+  <div class="contact-grid">
+
+    <!-- INFO -->
+    <div>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="icon">📍</div>
+          <div>
+            <h3>العنوان</h3>
+            <p>شارع الصحافة، مبنى الإعلام الرقمي<br>الطابق الثالث، القاهرة، مصر</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="icon">📞</div>
+          <div>
+            <h3>الهاتف</h3>
+            <p>للتواصل العام والاستفسارات</p>
+            <a href="tel:+20123456789">+20 12 3456 7890</a><br>
+            <a href="tel:+20987654321">+20 98 7654 3210</a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="icon">✉️</div>
+          <div>
+            <h3>البريد الإلكتروني</h3>
+            <a href="mailto:info@arabicnews.com">info@arabicnews.com</a><br>
+            <a href="mailto:news@arabicnews.com">news@arabicnews.com</a><br>
+            <a href="mailto:ads@arabicnews.com">ads@arabicnews.com</a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="icon">🕐</div>
+          <div>
+            <h3>ساعات العمل</h3>
+            <p>الأحد – الخميس: 9 صباحاً – 6 مساءً<br>الجمعة – السبت: 10 صباحاً – 3 مساءً</p>
+          </div>
+        </div>
+        <div class="social-row">
+          <h3>تابعنا على وسائل التواصل</h3>
+          <div class="social-btns">
+            <a href="#" class="s-btn s-tw">🐦 تويتر</a>
+            <a href="#" class="s-btn s-fb">📘 فيسبوك</a>
+            <a href="#" class="s-btn s-yt">▶️ يوتيوب</a>
+            <a href="#" class="s-btn s-ig">📸 انستغرام</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card">
+      <h2>أرسل رسالتك</h2>
+      <p class="sub">سنرد عليك خلال 24 ساعة في أيام العمل</p>
+
+      <div id="contact-form">
+        <div class="row2">
+          <div class="fgrp">
+            <label>الاسم الكامل *</label>
+            <input type="text" id="f-name" placeholder="أدخل اسمك الكامل">
+          </div>
+          <div class="fgrp">
+            <label>البريد الإلكتروني *</label>
+            <input type="email" id="f-email" placeholder="example@mail.com" dir="ltr">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fgrp">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="f-phone" placeholder="+20 1X XXXX XXXX" dir="ltr">
+          </div>
+          <div class="fgrp">
+            <label>موضوع الرسالة *</label>
+            <select id="f-subject">
+              <option value="">اختر الموضوع</option>
+              <option>استفسار عام</option>
+              <option>بلاغ عن خبر</option>
+              <option>اقتراح خبر</option>
+              <option>تصحيح معلومة</option>
+              <option>إعلانات وشراكات</option>
+              <option>شكوى</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="fgrp">
+          <label>الرسالة *</label>
+          <textarea id="f-msg" placeholder="اكتب رسالتك هنا..."></textarea>
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="submitForm()">📨 إرسال الرسالة</button>
+      </div>
+
+      <div class="success-msg" id="success-msg">
+        <div class="check">✅</div>
+        <h3>تم إرسال رسالتك بنجاح!</h3>
+        <p>شكراً لتواصلك معنا. سيقوم فريقنا بالرد عليك خلال 24 ساعة على البريد الإلكتروني الذي أدخلته.</p>
+        <a href="#" onclick="resetForm()">← إرسال رسالة أخرى</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2>أسئلة شائعة</h2>
+    <div id="faq-list"></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <span>© 2026 الأخبار العربية. جميع الحقوق محفوظة.</span>
+    <a href="admin.html" style="color:#333;text-decoration:none">⚙️ لوحة التحكم</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── FORM ──
+function submitForm(){
+  var name    = document.getElementById('f-name').value.trim();
+  var email   = document.getElementById('f-email').value.trim();
+  var subject = document.getElementById('f-subject').value;
+  var msg     = document.getElementById('f-msg').value.trim();
+
+  if(!name)   { showToast('أدخل اسمك الكامل'); return; }
+  if(!email||email.indexOf('@')<0) { showToast('أدخل بريد إلكتروني صحيح'); return; }
+  if(!subject){ showToast('اختر موضوع الرسالة'); return; }
+  if(!msg)    { showToast('اكتب رسالتك'); return; }
+
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري الإرسال...';
+
+  // Simulate sending
+  setTimeout(function(){
+    // Save to localStorage as messages log
+    var msgs = [];
+    try{ msgs = JSON.parse(localStorage.getItem('contact_msgs'))||[]; }catch(e){}
+    msgs.push({
+      id: Date.now().toString(),
+      name: name, email: email,
+      phone: document.getElementById('f-phone').value.trim(),
+      subject: subject, msg: msg,
+      date: new Date().toISOString(), read: false
+    });
+    try{ localStorage.setItem('contact_msgs', JSON.stringify(msgs)); }catch(e){}
+
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('success-msg').style.display  = 'block';
+  }, 1200);
+}
+
+function resetForm(){
+  ['f-name','f-email','f-phone','f-subject','f-msg'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').textContent = '📨 إرسال الرسالة';
+  document.getElementById('contact-form').style.display = '';
+  document.getElementById('success-msg').style.display  = 'none';
+}
+
+// ── FAQ ──
+var faqs = [
+  {q:'كيف يمكنني إرسال خبر أو بلاغ؟', a:'يمكنك إرسال خبرك أو بلاغك من خلال نموذج التواصل أعلاه باختيار موضوع "اقتراح خبر" أو "بلاغ عن خبر". سيراجع فريق التحرير رسالتك وسيتواصل معك.'},
+  {q:'كيف يمكنني تصحيح معلومة خاطئة في خبر؟', a:'نحرص على الدقة في كل ما ننشره. إذا وجدت معلومة غير صحيحة، أرسل لنا من خلال النموذج مع ذكر رابط الخبر والمعلومة الصحيحة وسنتعامل معها بجدية تامة.'},
+  {q:'كيف يمكنني الإعلان على موقعكم؟', a:'للاستفسار عن خدمات الإعلان والشراكات، تواصل معنا عبر البريد الإلكتروني ads@arabicnews.com أو اختر موضوع "إعلانات وشراكات" في نموذج التواصل.'},
+  {q:'هل يمكنني إعادة نشر محتوى الموقع؟', a:'يُمنع إعادة نشر المحتوى دون إذن مسبق كتابي. يمكنك مشاركة الرابط الأصلي للخبر بحرية. للحصول على إذن نشر، تواصل معنا عبر البريد الإلكتروني.'},
+  {q:'كيف أشترك في النشرة البريدية؟', a:'يمكنك الاشتراك في نشرتنا البريدية من خلال إرسال بريدك الإلكتروني إلى info@arabicnews.com مع كتابة "اشتراك في النشرة البريدية" في الموضوع.'},
+];
+
+var faqHTML = faqs.map(function(f,i){
+  return '<div class="faq-item" id="faq-'+i+'">'
+    +'<div class="faq-q" onclick="toggleFaq('+i+')">'
+    +f.q+'<span class="arr">▼</span></div>'
+    +'<div class="faq-a"><p>'+f.a+'</p></div>'
+    +'</div>';
+}).join('');
+document.getElementById('faq-list').innerHTML = faqHTML;
+
+function toggleFaq(i){
+  var item = document.getElementById('faq-'+i);
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open');});
+  if(!wasOpen) item.classList.add('open');
+}
+
+// ── TOAST ──
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent='⚠️ '+msg; t.className='toast show';
+  setTimeout(function(){t.className='toast';},3000);
+}
+</script>
+</body>
+</html>

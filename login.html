@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:#0a0a0a;min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.wrap{width:100%;max-width:400px;padding:16px;}
+.logo{text-align:center;margin-bottom:24px;}
+.logo h1{font-size:2rem;font-weight:900;color:#fff;}
+.logo h1 span{color:#e03030;}
+.logo p{color:#444;font-size:.78rem;margin-top:4px;letter-spacing:2px;}
+.card{background:#111;border:1px solid #222;border-radius:14px;padding:32px;}
+.card h2{font-size:1rem;color:#e8e8e8;margin-bottom:4px;}
+.card .sub{font-size:.78rem;color:#444;margin-bottom:24px;}
+.fld{margin-bottom:14px;}
+.fld label{display:block;font-size:.74rem;color:#555;font-weight:700;margin-bottom:6px;}
+.fld input{width:100%;background:#0d0d0d;border:1px solid #222;color:#e8e8e8;font-family:'Cairo',sans-serif;font-size:.95rem;padding:12px 14px;border-radius:8px;outline:none;transition:border-color .2s;}
+.fld input:focus{border-color:#e03030;}
+.btn{width:100%;background:#e03030;color:#fff;border:none;padding:13px;border-radius:8px;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-top:6px;}
+.btn:hover{background:#c02020;}
+.err{background:#1a0505;border:1px solid #5a1010;border-radius:8px;padding:11px 14px;margin-bottom:14px;color:#f87171;font-size:.82rem;display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">
+    <h1>الأخبار <span>العربية</span></h1>
+    <p>لوحة التحكم</p>
+  </div>
+  <div class="card">
+    <h2>تسجيل الدخول</h2>
+    <div class="sub">للمصرح لهم فقط</div>
+    <div class="err" id="err"></div>
+    <div class="fld">
+      <label>اسم المستخدم</label>
+      <input type="text" id="u" placeholder="admin" onkeydown="if(event.key==='Enter')login()">
+    </div>
+    <div class="fld">
+      <label>كلمة المرور</label>
+      <input type="password" id="p" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()">
+    </div>
+    <button class="btn" id="btn" onclick="login()">دخول ←</button>
+  </div>
+</div>
+<script>
+var USERS_KEY   = 'ndb_usr_v5';
+var SESSION_KEY = 'ndb_ses_v5';
+
+function getUsers(){
+  try{
+    var u = JSON.parse(localStorage.getItem(USERS_KEY));
+    if(u && u.length > 0) return u;
+  }catch(e){}
+  var def = [{id:'u1',username:'admin',password:'admin123',role:'admin',name:'المدير',active:true}];
+  localStorage.setItem(USERS_KEY, JSON.stringify(def));
+  return def;
+}
+
+function login(){
+  var username = document.getElementById('u').value.trim();
+  var password = document.getElementById('p').value;
+  var err = document.getElementById('err');
+  var btn = document.getElementById('btn');
+  err.style.display = 'none';
+
+  if(!username || !password){
+    err.textContent = '⚠️ أدخل اسم المستخدم وكلمة المرور';
+    err.style.display = 'block';
+    return;
+  }
+
+  btn.textContent = '⏳ جاري التحقق...';
+  btn.disabled = true;
+
+  var users = getUsers();
+  var user = null;
+  for(var i=0; i<users.length; i++){
+    if(users[i].username === username && users[i].password === password && users[i].active){
+      user = users[i];
+      break;
+    }
+  }
+
+  if(user){
+    var ses = JSON.stringify({id:user.id, username:user.username, role:user.role, name:user.name});
+    // حفظ في كلا المكانين لضمان عمله
+    try{ sessionStorage.setItem(SESSION_KEY, ses); }catch(e){}
+    try{ localStorage.setItem(SESSION_KEY+'_local', ses); }catch(e){}
+    btn.textContent = '✅ جاري الدخول...';
+    btn.style.background = '#22c55e';
+    setTimeout(function(){ window.location.href = 'admin.html'; }, 500);
+  } else {
+    err.textContent = '❌ اسم المستخدم أو كلمة المرور غير صحيحة';
+    err.style.display = 'block';
+    btn.textContent = 'دخول ←';
+    btn.disabled = false;
+    btn.style.background = '#e03030';
+    document.getElementById('p').value = '';
+  }
+}
+
+// لو جلسة موجودة حوّل مباشرة
+try{
+  var ses = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY+'_local');
+  if(ses){
+    var obj = JSON.parse(ses);
+    if(obj && obj.username) window.location.href = 'admin.html';
+  }
+}catch(e){}
+</script>
+</body>
+</html>

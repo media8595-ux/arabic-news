@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأخبار العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0f0f;--paper:#f5f0e8;--red:#c0392b;--mid:#5a5a5a;--light:#e8e0d0;--white:#fdfbf7;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--paper);color:var(--ink);}
+header{background:var(--white);border-bottom:3px solid var(--ink);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Amiri',serif;font-size:1.9rem;font-weight:700;text-decoration:none;color:var(--ink);}
+.back{color:var(--red);font-size:.86rem;text-decoration:none;font-weight:600;}
+nav{background:var(--ink);display:flex;overflow-x:auto;}
+nav a{color:#f5f0e8;text-decoration:none;font-size:.86rem;font-weight:600;padding:10px 16px;border-left:1px solid #222;white-space:nowrap;}
+nav a:hover{background:var(--red);}
+.container{max-width:880px;margin:0 auto;padding:34px 14px;}
+.breadcrumb{font-size:.76rem;color:var(--mid);margin-bottom:16px;}
+.breadcrumb a{color:var(--red);text-decoration:none;}
+.cat-badge{display:inline-block;background:var(--red);color:#fff;font-size:.7rem;font-weight:700;padding:3px 13px;letter-spacing:1px;margin-bottom:13px;}
+h1{font-family:'Amiri',serif;font-size:2.2rem;line-height:1.45;margin-bottom:13px;}
+.meta{display:flex;gap:16px;color:var(--mid);font-size:.8rem;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
+.hero-img{width:100%;max-height:440px;object-fit:cover;display:block;margin-bottom:24px;}
+.article-body{font-size:1.02rem;line-height:2.1;color:#1a1a1a;}
+.article-body p{margin-bottom:16px;}
+.share-bar{margin-top:32px;padding-top:16px;border-top:1px solid var(--light);display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+.share-bar span{font-weight:700;font-size:.86rem;}
+.sbtn{padding:7px 15px;border:none;border-radius:4px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;}
+.stw{background:#1da1f2;color:#fff;}.sfb{background:#1877f2;color:#fff;}
+.swa{background:#25d366;color:#fff;}.scp{background:var(--light);color:var(--ink);}
+.related{margin-top:40px;}
+.related h2{font-family:'Amiri',serif;font-size:1.3rem;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:16px;}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.rel-card{background:var(--white);border:1px solid var(--light);cursor:pointer;transition:box-shadow .2s,transform .2s;}
+.rel-card:hover{box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px);}
+.rel-card img{width:100%;height:100px;object-fit:cover;display:block;}
+.rel-card .info{padding:9px 11px;}
+.rel-card .cat{color:var(--red);font-size:.66rem;font-weight:700;display:block;margin-bottom:3px;}
+.rel-card h4{font-family:'Amiri',serif;font-size:.88rem;line-height:1.4;}
+.not-found{text-align:center;padding:80px 20px;color:var(--mid);}
+footer{background:#0a0a0a;color:#555;text-align:center;padding:16px;font-size:.78rem;margin-top:50px;}
+@media(max-width:600px){h1{font-size:1.6rem;}.rel-grid{grid-template-columns:1fr;}}
+
+/* إعلانات المقال */
+.ad-article{width:100%;text-align:center;margin:24px 0;overflow:hidden;}
+.ad-article .ad-label{font-size:.65rem;color:#bbb;display:block;margin-bottom:4px;letter-spacing:1px;}
+.ad-popup-wrap{position:fixed;bottom:20px;left:20px;z-index:9999;display:none;max-width:320px;}
+.ad-popup-wrap.show{display:block;}
+.ad-popup-inner{background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.15);position:relative;}
+.ad-popup-close{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.75rem;cursor:pointer;z-index:1;display:flex;align-items:center;justify-content:center;}
+.ad-popup-label{font-size:.65rem;color:#aaa;text-align:center;padding:3px;background:#f9f9f9;border-bottom:1px solid #eee;letter-spacing:1px;}
+@media(max-width:600px){.ad-popup-wrap{left:8px;right:8px;max-width:100%;}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">الأخبار العربية</a>
+  <a href="index.html" class="back">← العودة للرئيسية</a>
+</header>
+<nav id="art-nav"></nav>
+
+  <!-- ═══ إعلان فوق الخبر ═══ -->
+  <div class="ad-article">
+    <span class="ad-label">إعلان</span>
+    <!-- AdSense: 728x90 أو responsive -->
+    <ins class="adsbygoogle"
+      style="display:block;width:100%;max-width:728px;height:90px;margin:0 auto"
+      data-ad-client="ca-pub-XXXXXXXXXX"
+      data-ad-slot="XXXXXXXXXX"
+      data-ad-format="horizontal"></ins>
+  </div>
+<div class="container" id="content">
+  <div class="not-found"><p>⏳ جاري التحميل...</p></div>
+</div>
+<footer>© 2026 الأخبار العربية. جميع الحقوق محفوظة.</footer>
+<script>
+var DB_KEY='ndb_art_v5', CAT_KEY='ndb_cat_v5';
+
+// ── قراءة إعدادات الموقع ──
+function getSiteConfig(){
+  try{ return JSON.parse(localStorage.getItem('ndb_siteconfig_v5'))||{}; }catch(e){ return {}; }
+}
+function applySiteConfig(){
+  var cfg = getSiteConfig();
+  // اسم الموقع
+  var name = cfg.name || 'الأخبار العربية';
+  var tagline = cfg.tagline || 'الحقيقة في كل خبر';
+  document.title = name;
+  var h1 = document.querySelector('.logo h1, .logo');
+  if(h1 && cfg.logo){
+    h1.innerHTML = '<img src="'+cfg.logo+'" style="max-height:60px;max-width:200px" alt="'+name+'" onerror="this.outerHTML=''+name+''">';
+  } else if(h1){ h1.textContent = name; }
+  var tag = document.querySelector('.logo .tag, .logo .tagline');
+  if(tag) tag.textContent = tagline;
+  // ألوان
+  if(cfg.colorRed)   document.documentElement.style.setProperty('--red', cfg.colorRed);
+  if(cfg.colorPaper) document.documentElement.style.setProperty('--paper', cfg.colorPaper);
+  if(cfg.colorInk)   document.documentElement.style.setProperty('--ink', cfg.colorInk);
+  // روابط التواصل
+  if(cfg.twitter){
+    var tw=document.querySelector('a[href="#"]:not([class])');
+  }
+}
+applySiteConfig();
+
+function getArticles(){try{return JSON.parse(localStorage.getItem(DB_KEY))||[];}catch(e){return[];}}
+function getCats(){try{var r=JSON.parse(localStorage.getItem(CAT_KEY));return r||[];}catch(e){return[];}}
+function timeAgo(d){var m=(Date.now()-new Date(d))/60000;if(m<1)return'الآن';if(m<60)return'منذ '+Math.round(m)+' دقيقة';if(m<1440)return'منذ '+Math.round(m/60)+' ساعة';return'منذ '+Math.round(m/1440)+' يوم';}
+
+// Build nav
+var cats=getCats().filter(function(c){return c.active;});
+var navH='<a href="index.html">الرئيسية</a>';
+cats.forEach(function(c){navH+='<a href="index.html#sec-'+c.id+'">'+c.name+'</a>';});
+document.getElementById('art-nav').innerHTML=navH;
+
+var id=new URLSearchParams(location.search).get('id');
+var all=getArticles();
+var article=all.find(function(x){return x.id===id;})||null;
+var content=document.getElementById('content');
+
+if(!article){
+  content.innerHTML='<div class="not-found"><p style="font-size:3rem">📭</p><p>الخبر غير موجود أو تم حذفه</p><br><a href="index.html" style="color:var(--red)">← الرئيسية</a></div>';
+} else {
+  document.title=article.title+' - الأخبار العربية';
+  var related=all.filter(function(n){return n.id!==article.id&&n.cat===article.cat;}).reverse().slice(0,3);
+  var relHTML=related.length?'<div class="related"><h2>أخبار ذات صلة</h2><div class="rel-grid">'+
+    related.map(function(r){return'<div class="rel-card" onclick="location.href=\'article.html?id='+r.id+'\'">'+(r.image?'<img src="'+r.image+'" alt="">':'<div style="height:100px;background:var(--light)"></div>')+'<div class="info"><span class="cat">'+r.cat+'</span><h4>'+r.title+'</h4></div></div>';}).join('')+
+    '</div></div>':'';
+  var bodyHTML=article.body?article.body.split('\n').filter(function(p){return p.trim();}).map(function(p){return'<p>'+p+'</p>';}).join(''):'<p>'+(article.excerpt||'لا يوجد محتوى تفصيلي.')+'</p>';
+
+    // إعلان منتصف الخبر
+    var adMid = '<div class="ad-article"><span class="ad-label">إعلان</span>'
+      + '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="fluid" data-ad-layout-key="-fb+5w+4e-db+86"></ins></div>';
+    // أدخل الإعلان بعد الفقرة الثالثة
+    var paras = bodyHTML.split('</p>');
+    if(paras.length > 3){
+      bodyHTML = paras.slice(0,3).join('</p>') + '</p>' + adMid + paras.slice(3).join('</p>');
+    }
+  var tit=article.title.replace(/'/g,"\\'");
+  content.innerHTML=
+    '<div class="breadcrumb"><a href="index.html">الرئيسية</a> ← <a href="index.html">'+article.cat+'</a> ← '+(article.title.length>50?article.title.slice(0,50)+'...':article.title)+'</div>'+
+    '<span class="cat-badge">'+article.cat+'</span>'+
+    '<h1>'+article.title+'</h1>'+
+    '<div class="meta"><span>🕐 '+timeAgo(article.date)+'</span>'+(article.author?'<span>✍️ '+article.author+'</span>':'')+'<span>📂 '+article.cat+'</span></div>'+
+    (article.image?'<img class="hero-img" src="'+article.image+'" alt="">':'')+
+    '<div class="article-body">'+bodyHTML+'</div>'+
+    '<div class="share-bar"><span>شارك:</span>'+
+    '<button class="sbtn stw" onclick="window.open(\'https://twitter.com/intent/tweet?text=\'+encodeURIComponent(\''+tit+'\')+\'&url=\'+encodeURIComponent(location.href))">تويتر</button>'+
+    '<button class="sbtn sfb" onclick="window.open(\'https://www.facebook.com/sharer/sharer.php?u=\'+encodeURIComponent(location.href))">فيسبوك</button>'+
+    '<button class="sbtn swa" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\''+tit+' \')+encodeURIComponent(location.href))">واتساب</button>'+
+    '<button class="sbtn scp" id="cpbtn" onclick="navigator.clipboard.writeText(location.href).then(function(){document.getElementById(\'cpbtn\').textContent=\'✅ تم النسخ\'})">نسخ الرابط</button>'+
+    '</div>'+relHTML;
+}
+</script>
+
+<!-- ═══ إعلان منبثق ═══ -->
+<div class="ad-popup-wrap" id="ad-popup">
+  <div class="ad-popup-inner">
+    <button class="ad-popup-close" onclick="closePopupAd()">✕</button>
+    <div class="ad-popup-label">إعلان</div>
+    <ins class="adsbygoogle"
+      style="display:block;width:300px;max-width:100%;height:250px"
+      data-ad-client="ca-pub-XXXXXXXXXX"
+      data-ad-slot="XXXXXXXXXX"></ins>
+  </div>
+</div>
+
+<!-- AdSense Script -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+
+function closePopupAd(){
+  document.getElementById('ad-popup').classList.remove('show');
+  try{ localStorage.setItem('ad_popup_closed', Date.now()); }catch(e){}
+}
+// الإعلان المنبثق بعد 6 ثواني
+setTimeout(function(){
+  try{
+    var closed = parseInt(localStorage.getItem('ad_popup_closed'))||0;
+    if(Date.now() - closed > 24*60*60*1000){
+      document.getElementById('ad-popup').classList.add('show');
+      if(window.adsbygoogle)(adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  }catch(e){}
+}, 6000);
+</script>
+</body>
+</html>
