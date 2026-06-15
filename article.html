@@ -89,7 +89,7 @@ function applySiteConfig(){
   document.title = name;
   var h1 = document.querySelector('.logo h1, .logo');
   if(h1 && cfg.logo){
-    h1.innerHTML = '<img src="'+cfg.logo+'" style="max-height:60px;max-width:200px" alt="'+name+'" onerror="this.outerHTML=''+name+''">';
+    h1.innerHTML = '<img src="'+cfg.logo+'" style="max-height:60px;max-width:200px" alt="'+name+'" onerror="this.outerHTML=\''+name+'\'">';
   } else if(h1){ h1.textContent = name; }
   var tag = document.querySelector('.logo .tag, .logo .tagline');
   if(tag) tag.textContent = tagline;
